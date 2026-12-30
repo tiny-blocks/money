@@ -1,0 +1,11 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    tmpDir: reports/phpstan
+    ignoreErrors:
+        # Test data providers in tests/ where PHPDoc is prohibited per the testing rules.
+        - identifier: missingType.iterableValue
+          path: tests/Unit
+    reportUnmatchedIgnoredErrors: true
