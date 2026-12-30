@@ -1,0 +1,86 @@
+{
+    "name": "tiny-blocks/money",
+    "description": "Immutable money for PHP, with exact arithmetic, explicit rounding, and amounts that always fit the currency.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "php",
+        "money",
+        "currency",
+        "iso-4217",
+        "rounding",
+        "allocation",
+        "open-source",
+        "tiny-blocks",
+        "installments",
+        "value-object",
+        "money-pattern"
+    ],
+    "authors": [
+        {
+            "name": "Gustavo Freze de Araujo Santos",
+            "homepage": "https://github.com/gustavofreze"
+        }
+    ],
+    "homepage": "https://tiny-blocks.github.io/money/",
+    "support": {
+        "issues": "https://github.com/tiny-blocks/money/issues",
+        "source": "https://github.com/tiny-blocks/money"
+    },
+    "require": {
+        "php": "^8.5",
+        "tiny-blocks/collection": "^2.9",
+        "tiny-blocks/currency": "^3.0",
+        "tiny-blocks/mapper": "^3.6",
+        "tiny-blocks/math": "^6.0",
+        "tiny-blocks/value-object": "^5.1"
+    },
+    "require-dev": {
+        "ergebnis/composer-normalize": "^2.54",
+        "infection/infection": "^0.35",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.4",
+        "slevomat/coding-standard": "^8.31",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "TinyBlocks\\Money\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Test\\TinyBlocks\\Money\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "ergebnis/composer-normalize": true,
+            "infection/extension-installer": true
+        },
+        "process-timeout": 0,
+        "sort-packages": true
+    },
+    "scripts": {
+        "configure": [
+            "@composer install --optimize-autoloader",
+            "@composer normalize"
+        ],
+        "configure-and-update": [
+            "@composer update --optimize-autoloader",
+            "@composer normalize"
+        ],
+        "review": [
+            "@php ./vendor/bin/phpcs --standard=phpcs.xml --extensions=php ./src ./tests",
+            "@php ./vendor/bin/phpstan analyse -c phpstan.neon.dist --quiet --no-progress"
+        ],
+        "test-file": "@php ./vendor/bin/phpunit --configuration phpunit.xml --no-coverage --filter",
+        "tests": [
+            "@php -d memory_limit=2G ./vendor/bin/phpunit --configuration phpunit.xml tests",
+            "@php ./vendor/bin/infection --threads=max --logger-html=reports/coverage/mutation-report.html"
+        ]
+    }
+}
