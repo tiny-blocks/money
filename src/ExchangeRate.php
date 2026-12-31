@@ -7,11 +7,11 @@ namespace TinyBlocks\Money;
 use JsonSerializable;
 use TinyBlocks\Currency\Currency;
 use TinyBlocks\Mapper\Factory;
+use TinyBlocks\Mapper\JsonBehavior;
 use TinyBlocks\Math\BigDecimal;
 use TinyBlocks\Math\Exceptions\MathFailure;
 use TinyBlocks\Money\Exceptions\CurrencyMismatch;
 use TinyBlocks\Money\Exceptions\InvalidExchangeRate;
-use TinyBlocks\Money\Internal\JsonBehavior;
 use TinyBlocks\Vo\ValueObject;
 use TinyBlocks\Vo\ValueObjectBehavior;
 
