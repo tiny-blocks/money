@@ -11,9 +11,6 @@ use TinyBlocks\Currency\Currency;
  */
 final readonly class InMemoryExchangeRateProvider implements ExchangeRateProvider
 {
-    /**
-     * @param array<string, array<string, ExchangeRate>> $rates
-     */
     private function __construct(private array $rates)
     {
     }

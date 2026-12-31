@@ -254,6 +254,10 @@ Raises `CurrencyMismatch` when the money has none of the two currencies.
 
 Tells whether the amount is below zero.
 
+```php
+$total->minus(subtrahend: $price)->isNegative(); # true
+```
+
 #### Money::isPositive
 
 Tells whether the amount is above zero.
@@ -468,17 +472,29 @@ Raises `CurrencyMismatch` when the currencies differ.
 
 Tells whether this amount is not above the other one.
 
+```php
+$total->isLessThanOrEqualTo(other: $price); # true
+```
+
 Raises `CurrencyMismatch` when the currencies differ.
 
 #### Monetary::isGreaterThan
 
 Tells whether this amount is above the other one.
 
+```php
+$price->isGreaterThan(other: $total); # true
+```
+
 Raises `CurrencyMismatch` when the currencies differ.
 
 #### Monetary::isGreaterThanOrEqualTo
 
 Tells whether this amount is not below the other one.
+
+```php
+$price->isGreaterThanOrEqualTo(other: $price); # true
+```
 
 Raises `CurrencyMismatch` when the currencies differ.
 
@@ -678,6 +694,13 @@ final readonly class DailyExchangeRateProvider implements ExchangeRateProvider
 
 Returns the rate of a pair, or `null` for a pair that the source does not have in this direction.
 [CurrencyConverter](#currencyconverter) tries the opposite direction and the pivot.
+
+```php
+$provider = InMemoryExchangeRateProvider::from($rate);
+
+$provider->find(base: Currency::USD, quote: Currency::BRL)?->rate()->toString(); # 5.40
+$provider->find(base: Currency::BRL, quote: Currency::USD);                      # null
+```
 
 ### InMemoryExchangeRateProvider
 

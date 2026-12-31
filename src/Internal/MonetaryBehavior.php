@@ -8,7 +8,6 @@ use TinyBlocks\Currency\Currency;
 use TinyBlocks\Mapper\Transient;
 use TinyBlocks\Math\BigDecimal;
 use TinyBlocks\Math\BigInteger;
-use TinyBlocks\Money\Exceptions\CurrencyMismatch;
 use TinyBlocks\Money\Monetary;
 use TinyBlocks\Money\Money;
 use TinyBlocks\Vo\ValueObject;
@@ -73,7 +72,7 @@ trait MonetaryBehavior
 
     public function compareTo(Monetary $other): int
     {
-        return ($this->minorUnits <=> $this->comparableUnits(other: $other));
+        return ($this->minorUnits <=> MinorUnits::in(currency: $this->currency)->of(money: $other));
     }
 
     public function isLessThan(Monetary $other): bool
@@ -94,13 +93,6 @@ trait MonetaryBehavior
     public function jsonSerialize(): mixed
     {
         return ['amount' => $this->amount, 'currency' => $this->currency->value];
-    }
-
-    private function comparableUnits(Monetary $other): int
-    {
-        return $other->currency() === $this->currency
-            ? $other->toMinorUnits()
-            : throw CurrencyMismatch::between(expected: $this->currency, received: $other->currency());
     }
 
     public function hasSameCurrencyAs(Monetary $other): bool

@@ -8,4 +8,21 @@ parameters:
         # Test data providers in tests/ where PHPDoc is prohibited per the testing rules.
         - identifier: missingType.iterableValue
           path: tests/Unit
+        # The code of src/Internal/ and the private members carry no PHPDoc, so the types of their iterables,
+        # generics, and mixed values are not known to the analyzer.
+        - identifier: argument.type
+          paths:
+            - src/Internal/Factors.php
+            - src/Internal/Scaling.php
+        - identifier: missingType.iterableValue
+          paths:
+            - src/InMemoryExchangeRateProvider.php
+            - src/Internal/Factors.php
+            - src/Internal/Scaling.php
+        - identifier: offsetAccess.nonOffsetAccessible
+          paths:
+            - src/InMemoryExchangeRateProvider.php
+        - identifier: return.type
+          paths:
+            - src/InMemoryExchangeRateProvider.php
     reportUnmatchedIgnoredErrors: true
