@@ -7,9 +7,7 @@ namespace TinyBlocks\Money\Internal;
 use TinyBlocks\Currency\Currency;
 use TinyBlocks\Math\BigDecimal;
 use TinyBlocks\Math\Exceptions\IntegerOverflow;
-use TinyBlocks\Math\Exceptions\MathFailure;
 use TinyBlocks\Money\Exceptions\AmountOutOfRange;
-use TinyBlocks\Money\Exceptions\InvalidAmount;
 
 use function intval;
 use function strcspn;
@@ -38,7 +36,7 @@ final readonly class Notation
 
         return preg_match(sprintf(self::PLAIN, $this->fractionDigits), $amount) === 1
             ? intval(str_pad($digits, $length, self::ZERO))
-            : $this->readDecimal(amount: $amount);
+            : $this->toMinorUnits(decimal: AmountText::of(amount: $amount)->toDecimal(currency: $this->currency));
     }
 
     public function write(int $minorUnits): string
@@ -54,17 +52,6 @@ final readonly class Notation
         $digits = strlen($text) > $shortest ? $text : sprintf($template, $shortest, abs($minorUnits));
 
         return substr_replace($digits, self::POINT, -$this->fractionDigits, 0);
-    }
-
-    private function readDecimal(string $amount): int
-    {
-        try {
-            $decimal = BigDecimal::fromString(value: $amount)->toScaleExact(scale: $this->fractionDigits);
-        } catch (MathFailure $failure) {
-            throw InvalidAmount::from(amount: $amount, currency: $this->currency, previous: $failure);
-        }
-
-        return $this->toMinorUnits(decimal: $decimal);
     }
 
     public function toMinorUnits(BigDecimal $decimal): int

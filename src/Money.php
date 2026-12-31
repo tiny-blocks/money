@@ -17,6 +17,7 @@ use TinyBlocks\Math\RoundingMode;
 use TinyBlocks\Money\Exceptions\AmountOutOfRange;
 use TinyBlocks\Money\Exceptions\CurrencyMismatch;
 use TinyBlocks\Money\Exceptions\InvalidAmount;
+use TinyBlocks\Money\Internal\MinorUnits;
 use TinyBlocks\Money\Internal\MonetaryBehavior;
 use TinyBlocks\Money\Internal\Notation;
 use TinyBlocks\Money\Internal\Scaling;
@@ -111,7 +112,7 @@ final class Money implements Monetary
     {
         return new Money(
             currency: $this->currency,
-            minorUnits: ($this->minorUnits + $this->comparableUnits(other: $addend))
+            minorUnits: ($this->minorUnits + MinorUnits::in(currency: $this->currency)->of(money: $addend))
         );
     }
 
@@ -127,7 +128,7 @@ final class Money implements Monetary
     {
         return new Money(
             currency: $this->currency,
-            minorUnits: ($this->minorUnits - $this->comparableUnits(other: $subtrahend))
+            minorUnits: ($this->minorUnits - MinorUnits::in(currency: $this->currency)->of(money: $subtrahend))
         );
     }
 

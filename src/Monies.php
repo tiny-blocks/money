@@ -28,12 +28,9 @@ final class Monies extends Collection
      */
     public function total(Currency $currency): Money
     {
-        $total = Money::zero(currency: $currency);
-
-        foreach ($this->elements() as $money) {
-            $total = $total->plus(addend: $money);
-        }
-
-        return $total;
+        return $this->reduce(
+            accumulator: static fn(Money $total, Money $money): Money => $total->plus(addend: $money),
+            initial: Money::zero(currency: $currency)
+        );
     }
 }
